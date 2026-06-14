@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassHub | Grade 11 - Ibrahim</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+
+    <!-- Sidebar Overlay (Ang dark background kapag nakabukas ang sidebar) -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- System Settings Sidebar -->
+    <aside id="system-sidebar" class="system-sidebar">
+        <div class="sidebar-header">
+            <h2>⚙️ System Settings</h2>
+            <button id="close-sidebar" class="close-sidebar-btn" aria-label="Close Sidebar">&times;</button>
+        </div>
+        
+        <div class="sidebar-content">
+            <!-- Section 1: User Profile Mockup -->
+            <div class="sidebar-profile">
+                <div class="profile-avatar">👤</div>
+                <div class="profile-info">
+                    <h4>Ibrahim Student</h4>
+                    <p>ID: 2026-1104</p>
+                </div>
+            </div>
+
+            <hr class="sidebar-divider">
+
+            <!-- Section 2: Personalization -->
+            <div class="sidebar-section">
+                <h3>🎨 Personalization</h3>
+                <div class="setting-item">
+                    <span>App Theme</span>
+                    <button id="sidebar-theme-toggle" class="sidebar-btn">Toggle Dark Mode</button>
+                </div>
+                <div class="setting-item">
+                    <span>Font Size</span>
+                    <div class="font-controls">
+                        <button class="sidebar-btn small-btn">A-</button>
+                        <button class="sidebar-btn small-btn">A+</button>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <span>Animations</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <hr class="sidebar-divider">
+
+            <!-- Section 3: Navigation -->
+            <div class="sidebar-section">
+                <h3>📌 Quick Navigation</h3>
+                <ul class="sidebar-links">
+                    <li><a href="#announcements">📢 Announcements</a></li>
+                    <li><a href="#schedule">📅 Class Schedule</a></li>
+                    <li><a href="#assignments">📝 Requirements</a></li>
+                    <li><a href="#gain-knowledge">💡 Gain Knowledge</a></li>
+                </ul>
+            </div>
+
+            <hr class="sidebar-divider">
+
+            <!-- Section 4: Account & System -->
+            <div class="sidebar-section">
+                <h3>🔒 Account Options</h3>
+                <ul class="sidebar-links">
+                    <li><a href="#">👤 Edit Profile</a></li>
+                    <li><a href="#">🔔 Notifications</a></li>
+                    <li><a href="#">🛡️ Privacy and Security</a></li>
+                    <li><a href="#" class="danger-text">🚪 Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+
+    <nav class="navbar">
+        <div class="nav-container">
+          <button id="sidebar-toggle" class="hamburger-btn">☰</button>
+            <div class="nav-logo">
+                <div class="logo-placeholder">Logo</div>
+                <span>ClassHub <small>11-Ibrahim</small></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#announcements">Announcements</a></li>
+                <li><a href="#schedule">Schedule</a></li>
+                <li><a href="#assignments">Assignments</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#deadlines">Deadlines</a></li>
+            </ul>
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+                <span class="mode-icon">🌙</span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero-banner">
+        <div class="banner-placeholder">Banner Image Placeholder</div>
+        <div class="hero-content">
+            <h1>Welcome to Grade 11 - Ibrahim</h1>
+            <p>TechPro - Programming Net | First Semester</p>
+            <p><small>Adviser: Kyle Nicole Arellano</small></p>
+        </div>
+    </header>
+
+    <main class="portal-container">
+
+        <section id="announcements" class="portal-section">
+            <h2 class="section-title">📢 Announcements</h2>
+            <div class="grid-layout">
+                <div class="card">
+                    <span class="badge badge-urgent">Urgent</span>
+                    <h3>Welcome to Grade 11 - Ibrahim!</h3>
+                    <p>Make sure to review your subject requirements and complete your notebook setups by the end of the week. Please check with your adviser, Kyle Nicole Arellano, for room adjustments.</p>
+                    <span class="card-date">Posted: June 11, 2026</span>
+                </div>
+                <div class="card">
+                    <span class="badge">General</span>
+                    <h3>Parents-Teacher Conference</h3>
+                    <p>The initial briefing for senior high school tracks will be held online this coming Friday at 12:30 PM.</p>
+                    <span class="card-date">Posted: June 11, 2026</span>
+                </div>
+            </div>
+        </section>
+
+<section id="gain-knowledge" class="knowledge-section">
+    <div class="knowledge-header">
+        <h2>💡 Gain Knowledge</h2>
+        <p>Master your Grade 11 Core Subjects with these essential quick-facts!</p>
+    </div>
+
+    <div class="knowledge-tabs">
+        <button class="tab-btn active" onclick="switchKnowledgeSubject(this, 'gen-math')">General Math</button>
+        <button class="tab-btn" onclick="switchKnowledgeSubject(this, 'eff-comm')">Effective Com</button>
+        <button class="tab-btn" onclick="switchKnowledgeSubject(this, 'life-skills')">Life Skills</button>
+        <button class="tab-btn" onclick="switchKnowledgeSubject(this, 'gen-science')">General Science</button>
+        <button class="tab-btn" onclick="switchKnowledgeSubject(this, 'mab-kom')">Mabisang Kom</button>
+    </div>
+
+    <div class="facts-container">
+        <div id="gen-math" class="subject-content active">
+            <ol class="facts-list">
+                <li><strong>Functions as Machines:</strong> A mathematical function is like a processing machine; it takes an input ($x$), applies a specific rule, and delivers exactly one unique output ($y$).</li>
+                <li><strong>The Vertical Line Test:</strong> If you draw a vertical line anywhere through a graph and it touches the line more than once, that graph is not a function.</li>
+                <li><strong>Rational Functions:</strong> These are fractions containing polynomials in both the numerator and denominator, where the bottom variable cannot equal zero ($f(x) = \frac{p(x)}{q(x)}$ where $q(x) \neq 0$).</li>
+                <li><strong>Asymptotes:</strong> These are invisible boundary lines on a graph that a curve approaches closer and closer but never actually touches or crosses.</li>
+                <li><strong>Inverse Functions:</strong> An inverse function completely undoes the action of the original function, essentially swapping the $x$ and $y$ values.</li>
+                <li><strong>Exponential Growth:</strong> Unlike linear growth which adds steadily, exponential growth multiplies rapidly over time, which is how viruses spread or compound interest builds.</li>
+                <li><strong>Logarithms:</strong> Logarithms are simply the inverse of exponents; asking $\log_2(8)$ is just a math way of asking: "2 raised to what power equals 8?" (The answer is 3).</li>
+                <li><strong>Simple vs. Compound Interest:</strong> Simple interest is calculated only on the original money deposited, while compound interest earns money on top of the interest you already made.</li>
+                <li><strong>Stocks vs. Bonds:</strong> Buying stocks means you purchase a tiny piece of ownership in a company, while buying bonds means you are lending money to an organization with guaranteed return.</li>
+                <li><strong>Logical Propositions:</strong> In mathematical logic, a proposition is a declarative statement that is strictly either completely True or completely False—there is no middle ground.</li>
+            </ol>
+        </div>
+
+        <div id="eff-comm" class="subject-content">
+            <ol class="facts-list">
+                <li><strong>Communication is a Process:</strong> It is a dynamic, non-linear loop involving a sender, a message, a channel, a receiver, feedback, context, and interference (noise).</li>
+                <li><strong>The Shannon-Weaver Model:</strong> Known as the mother of all communication models, it introduces a linear pathway: Source to Transmitter, through Noise, to Receiver.</li>
+                <li><strong>Schramm’s Field of Experience:</strong> True understanding happens only when the sender's background knowledge and culture overlap cleanly with the receiver's background.</li>
+                <li><strong>Non-Verbal Dominance:</strong> Studies show that over 65% of human daily communication is completely non-verbal, relying on body language, facial shifts, and eye contact.</li>
+                <li><strong>Proxemics:</strong> This is the study of personal space in communication; your distance from someone dictates whether the interaction is intimate, personal, social, or public.</li>
+                <li><strong>Chronemics:</strong> The study of how time affects communication (e.g., being late to an interview sends a silent message of unreliability).</li>
+                <li><strong>Emotional Noise:</strong> Internal psychological barriers—such as active anger, stress, or prejudice—are often more disruptive than physical background noise.</li>
+                <li><strong>Active Listening:</strong> Hearing is passive biological sound reception; listening is an active mental choice to decode, process, and analyze meaning.</li>
+                <li><strong>Interpersonal vs. Intrapersonal:</strong> Interpersonal communication happens between two or more distinct individuals, while intrapersonal is your private internal self-talk.</li>
+                <li><strong>Barriers are Dynamic:</strong> Cultural differences, linguistic jargon, and structural environments can easily derail a message if feedback isn't monitored carefully.</li>
+            </ol>
+        </div>
+
+        <div id="life-skills" class="subject-content">
+            <ol class="facts-list">
+                <li><strong>Self-Awareness is Foundational:</strong> Recognizing your core strengths, fatal weaknesses, triggers, and values is the absolute starting step of personal growth.</li>
+                <li><strong>Empathy vs. Sympathy:</strong> Sympathy is feeling sorry for someone else's misfortune; empathy is actively stepping into their shoes to feel the situation with them.</li>
+                <li><strong>The Eisenhower Matrix:</strong> A vital time-management rule that separates tasks into four clear boxes: Urgent/Important, Urgent/Not Important, Important/Not Urgent, and Neither.</li>
+                <li><strong>Critical Thinking:</strong> The disciplined process of actively analyzing and assessing information objectively, instead of simply accepting rumors at face value.</li>
+                <li><strong>Assertive Communication:</strong> Standing your ground and expressing your needs honestly while maintaining total respect for other people's boundaries.</li>
+                <li><strong>Emotional Intelligence (EQ):</strong> The highly valuable capacity to identify, control, and evaluate your own emotions, as well as handling social connections smoothly.</li>
+                <li><strong>Stress Coping Mechanisms:</strong> Stress is normal; healthy coping includes physical exercise, deep breathing, and breaking huge tasks into micro-steps.</li>
+                <li><strong>Lateral Problem Solving:</strong> Thinking outside standard logical paths to find creative, unusual solutions to obstacles when routine methods fail.</li>
+                <li><strong>Financial Literacy Basics:</strong> The golden law of personal finance is to consistently live below your financial capacity and prioritize budgeting savings before checking expenses.</li>
+                <li><strong>Interpersonal Resilience:</strong> The psychological grit to absorb constructive feedback and adapt to sudden environmental changes without breaking down.</li>
+            </ol>
+        </div>
+
+        <div id="gen-science" class="subject-content">
+            <ol class="facts-list">
+                <li><strong>Water's 3 States:</strong> Water is the only natural substance on Earth that can be found naturally in all three physical states: solid (ice), liquid (water), and gas (steam).</li>
+                <li><strong>Stomach Acid:</strong> The acid in your stomach (gastric juice) is so strong, with a pH of 1 to 2, that it can dissolve razor blades!</li>
+                <li><strong>More Trees than Stars:</strong> There are roughly 3 trillion trees on planet Earth, which is significantly more than the estimated 100-400 billion stars in the Milky Way galaxy.</li>
+                <li><strong>Helium Voice:</strong> Helium makes your voice squeaky because it is much less dense than air, causing sound waves to travel about three times faster through your vocal cords.</li>
+                <li><strong>Octopus Hearts:</strong> An octopus has three hearts. Two pump blood to its gills, and the third pumps blood to the rest of its body.</li>
+                <li><strong>Space Suit Cost:</strong> A full NASA space suit costs an estimated $12 million, and about 70% of that cost is just for the backpack and control module.</li>
+                <li><strong>Radioactive Bananas:</strong> Bananas are slightly radioactive because they contain high levels of potassium, specifically a small amount of the radioactive isotope Potassium-40.</li>
+                <li><strong>Oxygen Isn't Flammable:</strong> Pure oxygen itself does not burn. However, it is an "oxidizer," meaning it causes other materials to ignite and burn much faster and hotter.</li>
+                <li><strong>Heavy Stars:</strong> Neutron stars are so incredibly dense that just one teaspoon of their material would weigh around 6 billion tons on Earth.</li>
+                <li><strong>Glass Classification:</strong> Despite the old myth that glass is a slow-moving liquid, glass is scientifically classified as an amorphous solid.</li>
+            </ol>
+        </div>
+
+        <div id="mab-kom" class="subject-content">
+            <ol class="facts-list">
+                <li><strong>Ang 7-38-55 Rule:</strong> Ayon kay Albert Mehrabian, ang komunikasyon ay binubuo ng 55% body language, 38% tono ng boses, at 7% lamang ang mismong mga salita na binibitawan.</li>
+                <li><strong>Active Listening:</strong> Ang epektibong komunikasyon ay hindi lang sa pagsasalita. Ang "aktibong pakikinig" ay nangangahulugang nakikinig ka upang umunawa, hindi lang upang sumagot.</li>
+                <li><strong>Pinagmulan ng Salita:</strong> Ang salitang "Komunikasyon" ay nagmula sa salitang Latin na <em>"communicare"</em>, na ang ibig sabihin ay "magbahagi" o "magbigay."</li>
+                <li><strong>Intrapersonal na Komunikasyon:</strong> Ito ang tawag sa pakikipag-usap mo sa iyong sarili (self-talk). Malaki ang epekto nito sa iyong kumpiyansa bago ka humarap sa ibang tao.</li>
+                <li><strong>Ang Halaga ng Feedback:</strong> Ang komunikasyon ay isang siklo (cycle). Hindi ito kumpleto kung walang "feedback" o tugon mula sa tagatanggap ng mensahe.</li>
+                <li><strong>Ingay bilang Sagabal:</strong> Sa Shannon-Weaver Model, ang "Noise" o ingay ay hindi lang pisikal na tunog. Pwede rin itong sikolohikal (pag-aalala) o pisyolohikal (pagkagutom) na sumisira sa pokus.</li>
+                <li><strong>Kapangyarihan ng Eye Contact:</strong> Ang tamang pagtingin sa mata ay nagpapakita ng sinseridad at nagtatayo ng tiwala sa pagitan ng nag-uusap, lalo na sa mga pormal na presentasyon.</li>
+                <li><strong>Antas ng Wika:</strong> Ang mabisang komunikasyon ay nakadepende sa paggamit ng tamang antas ng wika—pormal kapag nasa klase o trabaho, at impormal/balbal kapag kasama ang mga kaibigan.</li>
+                <li><strong>Empatiya:</strong> Isa sa pinakamabisang sangkap ng komunikasyon ay ang empatiya—ang kakayahang ilagay ang sarili sa sitwasyon ng kausap upang maiwasan ang maling pag-unawa.</li>
+                <li><strong>Kalinawan (Clarity):</strong> Sa pagsusulat man o pagsasalita, mas epektibo ang direkta at malinaw na mensahe kaysa sa paggamit ng mga malalalim at nakakalitong mga salita (jargons).</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+
+        <section id="schedule" class="portal-section">
+            <h2 class="section-title">📅 Class Schedule</h2>
+            <div class="table-responsive">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Monday</th>
+                            <th>Tuesday</th>
+                            <th>Wednesday</th>
+                            <th>Thursday</th>
+                            <th>Friday</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1:30 PM - 2:20 PM</td>
+                            <td>CGAP</td>
+                            <td>Life Skills</td>
+                            <td>Life Skills</td>
+                            <td>Life Skills</td>
+                            <td>Life Skills</td>
+                        </tr>
+                        <tr>
+                            <td>2:20 PM - 3:10 PM</td>
+                            <td>General Science</td>
+                            <td>Effective Comm.</td>
+                            <td>General Science</td>
+                            <td>General Science</td>
+                            <td>General Science</td>
+                        </tr>
+                        <tr>
+                            <td>3:10 PM - 4:00 PM</td>
+                            <td>Mabisang Kom.</td>
+                            <td>General Math</td>
+                            <td>Mabisang Kom.</td>
+                            <td>Specialization</td>
+                            <td>Specialization</td>
+                        </tr>
+                        <tr>
+                            <td colspan="6" class="table-break">RECESS (4:00 PM - 4:20 PM)</td>
+                        </tr>
+                        <tr>
+                            <td>4:20 PM - 5:10 PM</td>
+                            <td>Kasaysayan and Lipunan</td>
+                            <td>Kasaysayan and Lipunan</td>
+                            <td>Kasaysayan and Lipunan</td>
+                            <td>Specialization</td>
+                            <td>Specialization</td>
+                        </tr>
+                        <tr>
+                            <td>5:10 PM - 6:00 PM</td>
+                            <td>General Math</td>
+                            <td>Kasaysayan and Lipunan</td>
+                            <td>General Math</td>
+                            <td>Specialization</td>
+                            <td>Specialization</td>
+                        </tr>
+                        <tr>
+                            <td>6:00 PM - 6:50 PM</td>
+                            <td>General Math</td>
+                            <td>Effective Comm.</td>
+                            <td class="table-free">No classes</td>
+                            <td>Specialization</td>
+                            <td>Specialization</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="assignments" class="portal-section">
+            <h2 class="section-title">📝 Material and Notebook Setup Requirements</h2>
+            <div class="grid-layout triples">
+                <div class="card requirement-card">
+                    <div class="subject-header comms-color">
+                        <h3>Effective Communication</h3>
+                    </div>
+                    <ul class="req-list">
+                        <li>Notebook (Purple Cover)</li>
+                        <li>Index Card</li>
+                        <li>2x2 Picture</li>
+                    </ul>
+                </div>
+                <div class="card requirement-card">
+                    <div class="subject-header math-color">
+                        <h3>General Mathematics</h3>
+                    </div>
+                    <ul class="req-list">
+                        <li>Yellow Notebook</li>
+                        <li>2x2 Picture on front cover</li>
+                        <li>Prayer on 1st page <small>(Calligraphy style)</small></li>
+                        <li>Crown Name Tag</li>
+                    </ul>
+                </div>
+                <div class="card requirement-card">
+                    <div class="subject-header skills-color">
+                        <h3>Life Skills</h3>
+                    </div>
+                    <ul class="req-list">
+                        <li>Brown Large Notebook</li>
+                        <li>2x2 Picture</li>
+                        <li>Plastic Cover</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="portal-section">
+            <h2 class="section-title">🎨 Active Projects</h2>
+            <div class="empty-state">
+                <div class="empty-icon">📁</div>
+                <p>No major projects assigned yet. Enjoy your week!</p>
+            </div>
+        </section>
+
+        <section id="deadlines" class="portal-section">
+            <h2 class="section-title">⏳ Upcoming Deadlines</h2>
+            <div class="grid-layout">
+                <div class="card deadline-card alert">
+                    <div class="deadline-time">June 15, 2026</div>
+                    <h3>Gen Math Calligraphy Prayer</h3>
+                    <p>Submit your complete yellow notebook setup with the front 2x2 picture and custom crown name tag.</p>
+                </div>
+                <div class="card deadline-card">
+                    <div class="deadline-time">June 15, 2026</div>
+                    <h3>Life Skills Notebook Check</h3>
+                    <p>Verification of the brown large notebook protected with a plastic cover and matching 2x2 picture identifier.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+  <div class="ai-chat-container">
+        <button id="chat-trigger" class="chat-trigger-btn" aria-label="Open Chatbot">
+            <span>🤖</span>
+        </button>
+        
+        <div class="chat-window hidden" id="chat-window">
+    <div class="chat-header">
+        <h4>ClassHub Assistant</h4>
+    </div>
+
+    <!-- Puno ng Maraming Prebuilt Questions -->
+    <div class="chips-wrapper">
+        <p class="chips-title">QUICK ACCESS:</p>
+        <div class="chips-grid">
+            <button class="chip-btn" onclick="quickAsk('Monday Schedule')">Mon Schedule</button>
+            <button class="chip-btn" onclick="quickAsk('Tuesday Schedule')">Tue Schedule</button>
+            <button class="chip-btn" onclick="quickAsk('Wednesday Schedule')">Wed Schedule</button>
+            <button class="chip-btn" onclick="quickAsk('Math Requirements')">Math Req</button>
+            <button class="chip-btn" onclick="quickAsk('Science Requirements')">Sci Req</button>
+            <button class="chip-btn" onclick="quickAsk('Who is our adviser?')">Adviser?</button>
+            <button class="chip-btn" onclick="quickAsk('Recess time')">Recess?</button>
+            <button class="chip-btn" onclick="quickAsk('Classroom rules')">Rules</button>
+            <button class="chip-btn" onclick="quickAsk('Upcoming events')">Events</button>
+            <button class="chip-btn" onclick="quickAsk('Contact Admin')">Admin</button>
+        </div>
+    </div>
+
+    <div id="chat-messages" class="chat-messages">
+        <div class="msg msg-ai">Hi! What can I help you with?</div>
+    </div>
+
+    <form id="chat-form" class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Type message...">
+        <button type="submit">➤</button>
+    </form>
+</div>
+
+</div>
+    <footer class="portal-footer">
+        <p>&copy; 2026 ClassHub Portal | Grade 11 - Ibrahim. Designed for offline use.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
